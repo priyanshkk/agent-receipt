@@ -1,0 +1,33 @@
+name: action self-test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "action.yml"
+      - ".github/workflows/action-selftest.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  use-action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run agent-receipt action
+        id: receipt
+        uses: priyanshkk/agent-receipt@v1
+        with:
+          trace: examples/trace.jsonl
+          out: ${{ runner.temp }}/receipt.html
+          manifest: ${{ runner.temp }}/receipt.json
+          title: Self test
+          artifact-name: self-test-receipt
+
+      - name: Assert root hash
+        run: |
+          test -n "${{ steps.receipt.outputs.root-hash }}"
+          test -f "${{ runner.temp }}/receipt.html"
+          grep -q "HASH-CHAINED" "${{ runner.temp }}/receipt.html"
