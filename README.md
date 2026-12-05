@@ -1,5 +1,9 @@
 # agent-receipt
 
+[![CI](https://github.com/priyanshkk/agent-receipt/actions/workflows/ci.yml/badge.svg)](https://github.com/priyanshkk/agent-receipt/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/priyanshkk/agent-receipt)](https://github.com/priyanshkk/agent-receipt/releases)
+[![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 **Turn AI agent traces into local, tamper-evident HTML receipts.**
 
 One command turns a JSONL trace into a single self-contained HTML receipt with a SHA-256 hash chain, stats, search and a timeline. No cloud, no account, no dependencies.
@@ -43,6 +47,24 @@ Or install the CLI locally:
 npm install -g .
 agent-receipt demo
 ```
+
+## Use as a GitHub Action
+
+Build and verify a receipt on every agent run, then keep it as a CI artifact:
+
+```yaml
+- uses: priyanshkk/agent-receipt@v1
+  with:
+    trace: trace.jsonl
+    out: agent-receipt.html
+    manifest: agent-receipt.json
+    title: Nightly agent run
+    artifact-name: agent-receipt
+```
+
+The step fails if the chain does not verify. Read the root hash from
+`steps.<id>.outputs.root-hash`. Set `artifact-name: ""` to skip the upload.
+A full example lives at [`examples/agent-receipt.yml`](examples/agent-receipt.yml).
 
 ## Trace format
 

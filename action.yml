@@ -1,0 +1,76 @@
+name: agent-receipt
+description: Turn an AI agent JSONL trace into a tamper-evident HTML receipt and verify it.
+author: priyanshkk
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  trace:
+    description: Path to the JSONL trace file.
+    required: false
+    default: trace.jsonl
+  out:
+    description: Path for the generated HTML receipt.
+    required: false
+    default: agent-receipt.html
+  manifest:
+    description: Path for the JSON manifest (hash chain + events).
+    required: false
+    default: agent-receipt.json
+  title:
+    description: Receipt title.
+    required: false
+    default: Agent run
+  date:
+    description: ISO timestamp for the receipt header. Defaults to now.
+    required: false
+    default: ""
+  artifact-name:
+    description: Upload the receipt as an artifact with this name. Empty disables upload.
+    required: false
+    default: agent-receipt
+
+outputs:
+  root-hash:
+    description: Root SHA-256 hash of the event chain.
+    value: ${{ steps.build.outputs.root-hash }}
+  html:
+    description: Path to the generated HTML receipt.
+    value: ${{ inputs.out }}
+  manifest:
+    description: Path to the generated JSON manifest.
+    value: ${{ inputs.manifest }}
+
+runs:
+  using: composite
+  steps:
+    - id: build
+      shell: bash
+      env:
+        AR_TRACE: ${{ inputs.trace }}
+        AR_OUT: ${{ inputs.out }}
+        AR_MANIFEST: ${{ inputs.manifest }}
+        AR_TITLE: ${{ inputs.title }}
+        AR_DATE: ${{ inputs.date }}
+      run: |
+        args=(build --input "$AR_TRACE" --out "$AR_OUT" --manifest "$AR_MANIFEST" --title "$AR_TITLE")
+        if [ -n "$AR_DATE" ]; then args+=(--date "$AR_DATE"); fi
+        node "${{ github.action_path }}/bin/receipt.js" "${args[@]}"
+        root=$(node -e "process.stdout.write(require('./' + process.env.AR_MANIFEST).rootHash)")
+        echo "root-hash=$root" >> "$GITHUB_OUTPUT"
+
+    - shell: bash
+      env:
+        AR_OUT: ${{ inputs.out }}
+        AR_MANIFEST: ${{ inputs.manifest }}
+      run: node "${{ github.action_path }}/bin/receipt.js" verify --manifest "$AR_MANIFEST" --html "$AR_OUT"
+
+    - if: ${{ inputs.artifact-name != '' }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: |
+          ${{ inputs.out }}
+          ${{ inputs.manifest }}
+        if-no-files-found: error

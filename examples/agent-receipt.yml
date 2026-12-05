@@ -1,0 +1,29 @@
+name: agent receipt
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "trace.jsonl"
+
+permissions:
+  contents: read
+
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and verify receipt
+        id: receipt
+        uses: priyanshkk/agent-receipt@v1
+        with:
+          trace: trace.jsonl
+          out: agent-receipt.html
+          manifest: agent-receipt.json
+          title: CI agent run
+          artifact-name: agent-receipt
+
+      - name: Show root hash
+        run: echo "root hash ${{ steps.receipt.outputs.root-hash }}"
