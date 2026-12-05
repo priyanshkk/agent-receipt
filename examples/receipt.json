@@ -1,0 +1,129 @@
+{
+  "format": "agent-receipt/1",
+  "title": "Fix failing auth test",
+  "date": "2026-12-05T09:00:28.990Z",
+  "source": "trace.jsonl",
+  "events": [
+    {
+      "ts": "2026-12-05T09:00:01.120Z",
+      "actor": "claude-code",
+      "tool": "Read",
+      "target": "src/server.js",
+      "status": "ok",
+      "detail": "read 214 lines"
+    },
+    {
+      "ts": "2026-12-05T09:00:03.480Z",
+      "actor": "claude-code",
+      "tool": "Grep",
+      "target": "process.env",
+      "status": "ok",
+      "detail": "7 matches in 3 files"
+    },
+    {
+      "ts": "2026-12-05T09:00:07.010Z",
+      "actor": "claude-code",
+      "tool": "Edit",
+      "target": "src/server.js",
+      "status": "ok",
+      "detail": "+18 -4 lines"
+    },
+    {
+      "ts": "2026-12-05T09:00:09.640Z",
+      "actor": "claude-code",
+      "tool": "Bash",
+      "target": "npm test",
+      "status": "warn",
+      "detail": "exit 0, 2 skipped tests"
+    },
+    {
+      "ts": "2026-12-05T09:00:12.900Z",
+      "actor": "claude-code",
+      "tool": "Bash",
+      "target": "git diff --stat",
+      "status": "ok",
+      "detail": "3 files changed"
+    },
+    {
+      "ts": "2026-12-05T09:00:18.020Z",
+      "actor": "claude-code",
+      "tool": "Edit",
+      "target": "tests/server.test.js",
+      "status": "ok",
+      "detail": "+12 -0 lines"
+    },
+    {
+      "ts": "2026-12-05T09:00:20.770Z",
+      "actor": "claude-code",
+      "tool": "Bash",
+      "target": "npm test",
+      "status": "error",
+      "detail": "1 failing assertion; retried"
+    },
+    {
+      "ts": "2026-12-05T09:00:25.410Z",
+      "actor": "claude-code",
+      "tool": "Edit",
+      "target": "src/server.js",
+      "status": "ok",
+      "detail": "fixed null guard"
+    },
+    {
+      "ts": "2026-12-05T09:00:28.990Z",
+      "actor": "claude-code",
+      "tool": "Bash",
+      "target": "npm test",
+      "status": "ok",
+      "detail": "24 passing"
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "66cf029293470d1f5e736812bbf3df9310de37cd49b34560ea8bbf7492daf648"
+    },
+    {
+      "index": 2,
+      "prev": "66cf029293470d1f5e736812bbf3df9310de37cd49b34560ea8bbf7492daf648",
+      "hash": "f96f49b96c6ca75dd2ff9cc0391a7850b512b4d29e8783d6d7463b20124adcfa"
+    },
+    {
+      "index": 3,
+      "prev": "f96f49b96c6ca75dd2ff9cc0391a7850b512b4d29e8783d6d7463b20124adcfa",
+      "hash": "b58542a8e1e7333ac77f61b788526ccdb27c4354859cccbf55821fb9804ab019"
+    },
+    {
+      "index": 4,
+      "prev": "b58542a8e1e7333ac77f61b788526ccdb27c4354859cccbf55821fb9804ab019",
+      "hash": "8e43646acf43afba902e992cdb494fcabac099ba9ee3a8cb44f6173a51e523d2"
+    },
+    {
+      "index": 5,
+      "prev": "8e43646acf43afba902e992cdb494fcabac099ba9ee3a8cb44f6173a51e523d2",
+      "hash": "1d190f9bb3f7e57f1f82d307e470eb4262229552eac1dfe0cc15d3424b5ed7fb"
+    },
+    {
+      "index": 6,
+      "prev": "1d190f9bb3f7e57f1f82d307e470eb4262229552eac1dfe0cc15d3424b5ed7fb",
+      "hash": "d04d28c5751dba2c591a8e88af0f74365ec1708aeb237541c1495d55cc36d5ee"
+    },
+    {
+      "index": 7,
+      "prev": "d04d28c5751dba2c591a8e88af0f74365ec1708aeb237541c1495d55cc36d5ee",
+      "hash": "0fb6d3ab5b37d18d5af5759d6dc175dcd4bd3026ac5d0172f9ec97c6ae0f0209"
+    },
+    {
+      "index": 8,
+      "prev": "0fb6d3ab5b37d18d5af5759d6dc175dcd4bd3026ac5d0172f9ec97c6ae0f0209",
+      "hash": "56b0ba60e1dcf9aab21938430bfc4bae00ad69268cacb766cf4a59f3aa541e6e"
+    },
+    {
+      "index": 9,
+      "prev": "56b0ba60e1dcf9aab21938430bfc4bae00ad69268cacb766cf4a59f3aa541e6e",
+      "hash": "1c4d66230341a9aba9833484927c5ea46db2870da76c3342c4b6ab6f4867512c"
+    }
+  ],
+  "rootHash": "1c4d66230341a9aba9833484927c5ea46db2870da76c3342c4b6ab6f4867512c",
+  "manifestHash": "c491ce743dd882cd247bba0ef1fd452f2009ac8d2eef4239bae7a1053903d6a6"
+}

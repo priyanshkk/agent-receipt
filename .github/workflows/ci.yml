@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm test
+      - name: End-to-end demo + verify
+        run: |
+          node bin/receipt.js demo --out .demo --quiet
+          node bin/receipt.js verify --manifest .demo/receipt.json --html .demo/receipt.html --json
+      - name: Tamper check must fail
+        run: |
+          node -e "const fs=require('fs');const p='.demo/receipt.json';const m=JSON.parse(fs.readFileSync(p));m.events[0].detail='tampered';fs.writeFileSync(p,JSON.stringify(m))"
+          if node bin/receipt.js verify --manifest .demo/receipt.json --quiet; then
+            echo "verification should have failed"; exit 1
+          fi

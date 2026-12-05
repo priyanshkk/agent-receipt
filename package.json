@@ -1,0 +1,35 @@
+{
+  "name": "agent-receipt",
+  "version": "1.0.0",
+  "description": "Turn AI agent traces into local, tamper-evident HTML receipts. Zero dependencies, no cloud.",
+  "license": "MIT",
+  "bin": {
+    "agent-receipt": "bin/receipt.js"
+  },
+  "main": "lib/core.js",
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "demo": "node bin/receipt.js demo",
+    "verify": "node bin/receipt.js verify --manifest agent-receipt-demo/receipt.json --html agent-receipt-demo/receipt.html"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-observability",
+    "ai-audit",
+    "trace",
+    "receipt",
+    "hash-chain",
+    "local-first",
+    "cli",
+    "developer-tools"
+  ]
+}
