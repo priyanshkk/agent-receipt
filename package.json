@@ -1,6 +1,6 @@
 {
   "name": "agent-receipt",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turn AI agent traces into local, tamper-evident HTML receipts. Zero dependencies, no cloud.",
   "license": "MIT",
   "bin": {
