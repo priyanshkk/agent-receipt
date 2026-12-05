@@ -57,7 +57,7 @@ runs:
         args=(build --input "$AR_TRACE" --out "$AR_OUT" --manifest "$AR_MANIFEST" --title "$AR_TITLE")
         if [ -n "$AR_DATE" ]; then args+=(--date "$AR_DATE"); fi
         node "${{ github.action_path }}/bin/receipt.js" "${args[@]}"
-        root=$(node -e "process.stdout.write(require('./' + process.env.AR_MANIFEST).rootHash)")
+        root=$(node -e "const fs=require('fs');process.stdout.write(JSON.parse(fs.readFileSync(process.env.AR_MANIFEST,'utf8')).rootHash)")
         echo "root-hash=$root" >> "$GITHUB_OUTPUT"
 
     - shell: bash
